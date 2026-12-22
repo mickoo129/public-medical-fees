@@ -497,6 +497,12 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
 .mk-you-v b.txt{font-size:20px}
 .mk-you.slim .mk-you-k{margin:0}
 .fees{align-items:start}
+.four-t{margin:22px 0 8px;font-weight:700}
+.mk-limit.info{--lc:#6F7377;--lt:#5B6062}
+.pv{display:none}
+.res-who{margin:0 0 8px;font-weight:700}
+#printRes{scroll-margin-top:12px}
+.calc .picks{margin:12px 0 18px}
 .fee{background:#fff;border:1px solid var(--mk-line);border-radius:14px;overflow:hidden}
 .fee h3{background:var(--mk-deep);color:#fff;font-size:17px;padding:10px 16px}
 .fee dl{margin:0}
@@ -524,8 +530,8 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
 @media (max-width:1023px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.picks .field{max-width:none;flex-basis:100%}.picks select,.inputs input{max-width:none}.grid2.four{grid-template-columns:1fr 1fr;gap:10px}.go-card{padding:12px 14px}.card{padding:18px 16px}}
 @media print{
-  .calc>button,.calc .hint,.fam,.four,#quick h3.block,body.no-calc .calc{display:none!important}
-  .calc input{border:0;padding:0;min-height:0}
+  .calc>button,.calc .hint,.calc .picks,.calc>h3+p,.fam,.four,.four-t,.calc input,body.no-calc .calc{display:none!important}
+  .pv{display:block}
   body{font-size:10.5pt}
   h3.block{font-size:12pt;margin:10px 0 4px}
   .checks li{padding:3px 0 3px 22px}.checks li::before{top:9px}.checks li span{font-size:9.5pt}
@@ -575,6 +581,13 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
     <h1>公營醫療費用指南</h1>
     <p class="lead">看公立醫院要付多少錢，以及你或家人能否獲減免。</p>
     <div class="go mk-no-print"><a class="btn" href="#calc">計算能否獲減免 ↓</a><a class="btn ghost" href="#quick">先選擇你的情況</a></div>
+    <p class="four-t">想直接看：</p>
+    <div class="grid2 four">
+      <a class="card go-card" href="#ch3"><b>自動豁免</b><span>領綜援，或 <span data-k="oalaAge"></span> 歲或以上領長生津</span></a>
+      <a class="card go-card" href="#ch4"><b>醫療費用減免</b><span>要申請，會審查入息和資產</span></a>
+      <a class="card go-card" href="#ch2"><b>全年 <span data-k="cap"></span> 上限</b><span>要申請，不審查入息和資產</span></a>
+      <a class="card go-card" href="#ch5"><b>自費藥物、儀器資助</b><span>由醫生轉介，會審查經濟狀況</span></a>
+    </div>
     <div class="meta-row"><span>資料核對日期：<b data-k="checked"></b></span><span>適用於持香港身份證的「符合資格人士」</span></div>
   </div>
 
@@ -587,7 +600,7 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
       <div class="field"><label for="q_e">其中 65 歲或以上</label><select id="q_e"></select></div>
       <div class="field"><label for="q_b">病人有沒有領取</label><select id="q_b"></select></div>
     </div>
-    <details class="fam"><summary>「家庭人數」怎樣計？同住的不一定要計</summary><div>
+    <details class="fam" id="fam"><summary>「家庭人數」怎樣計？同住的不一定要計</summary><div>
       <ul class="checks">
         <li>病人未婚<span>計 1 人。即使與父母或兄弟姊妹同住，也只計病人自己。</span></li>
         <li>病人已婚（包括分居、離婚、喪偶）<span>計病人、同住的配偶，以及未婚而未滿 18 歲的子女；18 至 25 歲正接受全日制教育的未婚子女也要計。同住的父母和兄弟姊妹不計。</span></li>
@@ -596,21 +609,15 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
       </ul>
       <p class="tnote">例子：喪偶的媽媽與已出來工作的兒子同住。媽媽是病人時，一般計 1 人，兒子不在這個「家庭」之內。</p>
     </div></details>
+    <div class="note" id="benefit" aria-live="polite"></div>
     <div class="mk-you" id="you_quick" aria-live="polite"></div>
-    <div class="note" id="benefit"></div>
-    <h3 class="block">有困難時，可以留意這四項</h3>
-    <div class="grid2 four">
-      <a class="card go-card" href="#ch3"><b>自動豁免</b><span>領綜援，或 <span data-k="oalaAge"></span> 歲或以上領長生津</span></a>
-      <a class="card go-card" href="#ch4"><b>醫療費用減免</b><span>要申請，會審查入息和資產</span></a>
-      <a class="card go-card" href="#ch2"><b>全年 <span data-k="cap"></span> 上限</b><span>要申請，不審查入息和資產</span></a>
-      <a class="card go-card" href="#ch5"><b>自費藥物、儀器資助</b><span>由醫生轉介，會審查經濟狀況</span></a>
-    </div>
   </section>
 
   <section id="ch1" class="ph c1">
     <div class="sec-head mk-chap"><div class="sec-no">01 收費</div><div><h2>公立醫院收費</h2><p class="mk-chap-q">看一次急症、專科，或者住院一天，要付多少？</p><p><span data-k="feeFrom"></span>起適用於「符合資格人士」的收費。</p></div></div>
     <div class="mk-you slim"><div class="mk-you-k" id="you_fee"></div></div>
     <div class="grid2 fees" id="fees"></div>
+    <details class="mk-full"><summary>看驗血、掃描等檢查，以及日間醫院、社區服務收費</summary><div class="grid2 fees" id="fees2"></div></details>
     <h3 class="block">兩個常見例子</h3>
     <div class="grid2">
       <div class="card"><h3>專科覆診，取 <span data-k="exDrug"></span> 種藥、<span data-k="exWeek"></span> 個星期</h3><p class="sum" id="ex1"></p><p>藥費以每 4 個星期為一個收費單位，藥可以一次過領取。</p></div>
@@ -661,10 +668,16 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
     <div class="mk-you" id="you_lim"></div>
     <div class="card calc" id="calc">
       <h3>初步計算</h3>
+      <p>先選病人的情況，再填金額。與頁頂「你的情況」同步。</p>
+      <div class="pick-row picks">
+        <div class="field"><label for="c_n">病人的家庭人數</label><select id="c_n" aria-describedby="h_n"></select><span class="hint" id="h_n"><a href="#fam">同住的都要計嗎？</a></span></div>
+        <div class="field"><label for="c_e">其中 65 歲或以上</label><select id="c_e" aria-describedby="h_e"></select><span class="hint" id="h_e">病人自己也要計算在內</span></div>
+        <div class="field"><label for="c_b">病人有沒有領取</label><select id="c_b"></select></div>
+      </div>
       <p id="calcAuto"></p>
       <div class="grid2 inputs">
-        <div class="field"><label for="c_inc">全家每月入息（$）</label><input id="c_inc" type="number" inputmode="numeric" min="0" aria-describedby="h_inc"><span class="hint" id="h_inc">過去 6 個月的每月平均數，沒有就填 0。<a href="#ct-inc">哪些要計？</a></span></div>
-        <div class="field"><label for="c_ast">全家資產總值（$）</label><input id="c_ast" type="number" inputmode="numeric" min="0" aria-describedby="h_ast"><span class="hint" id="h_ast">所有資產加起來，自住樓不用計。<a href="#ct-ast">哪些要計？</a></span></div>
+        <div class="field"><label for="c_inc">全家每月入息（$）</label><input id="c_inc" type="number" inputmode="numeric" min="0" aria-describedby="h_inc"><b class="pv" id="p_inc"></b><span class="hint" id="h_inc">過去 6 個月的每月平均數，沒有就填 0。<a href="#ct-inc">哪些要計？</a></span></div>
+        <div class="field"><label for="c_ast">全家資產總值（$）</label><input id="c_ast" type="number" inputmode="numeric" min="0" aria-describedby="h_ast"><b class="pv" id="p_ast"></b><span class="hint" id="h_ast">所有資產加起來，自住樓不用計。<a href="#ct-ast">哪些要計？</a></span></div>
       </div>
       <button type="button" class="btn" id="c_go">計算</button>
       <div class="result" id="printRes" aria-live="polite"></div>
@@ -699,6 +712,7 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
             </ul></div>
         </div>
         <p class="mk-ct-warn"><b>請向醫務社工確認：</b>強積金結餘，以及沒有現金價值或紅利的醫療、危疾等保單，減免網頁和申請表沒有逐項說明。保單的現金價值可看年結通知書，或向投保公司查詢。</p>
+        <p class="mk-ct-more mk-no-print"><a href="#calc">資產加好了，返回計算 ↑</a></p>
       </div>
       <div class="mk-ct-sec" id="ct-inc">
         <h3 class="mk-ct-sec-h"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息<small>過去 6 個月的平均數</small></h3>
@@ -734,6 +748,12 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
       <div class="card"><h3>撒瑪利亞基金</h3><p>資助不屬標準收費、病人要自費的指定藥物和醫療項目，例如介入手術用的醫療器械、義肢、專職醫療服務使用的儀器和家用設備。</p><p><a href="https://www.ha.org.hk/visitor/ha_view_content.asp?content_id=254482&amp;Lang=CHIB5" target="_blank" rel="noopener">看醫管局最新涵蓋項目清單（PDF）</a></p><p><a href="https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=10048&amp;Lang=CHIB5" target="_blank" rel="noopener">撒瑪利亞基金網頁</a></p></div>
       <div class="card"><h3>關愛基金醫療援助項目</h3><p>資助撒瑪利亞基金未涵蓋的特定自費癌症藥物、價錢極度昂貴的指定藥物（包括治療不常見疾病的藥物），以及指定的體內醫療裝置。</p><p><a href="https://www.ha.org.hk/visitor/ha_view_content.asp?content_id=254464&amp;Lang=CHIB5" target="_blank" rel="noopener">看醫管局最新涵蓋項目清單（PDF）</a></p><p><a href="https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=206049&amp;Lang=CHIB5" target="_blank" rel="noopener">關愛基金醫療援助項目網頁</a></p></div>
     </div>
+    <h3 class="block">怎樣申請基金資助</h3>
+    <ol class="steps">
+      <li><h3>先問主診醫生</h3><p>問清楚這種藥物或儀器是否在資助範圍、你的病情是否符合，以及預計費用。符合的話，由醫生轉介。</p></li>
+      <li><h3>盡快聯絡醫務社工</h3><p>一般要在醫生轉介日起計 30 日內，交齊申請表和入息、資產等文件，否則申請會取消。</p></li>
+      <li><h3>獲批後才開始</h3><p>如要分擔費用，一般先繳付自己的部分，才開始獲得基金資助。</p></li>
+    </ol>
     <h3 class="block">要分擔多少？用醫管局的官方程式計算</h3>
     <p>基金的計法與第 04 章的費用減免不同：藥物和一次性儀器用不同的審查方法，保單的計法也不完全一樣。請不要用第 04 章的結果推算。</p>
     <p><a class="btn" href="https://ewsecal.ha.org.hk/calculator" target="_blank" rel="noopener">開啟官方經濟審查計算程式 ↗</a></p>
@@ -759,7 +779,7 @@ input:focus,select:focus{outline:none;border-color:var(--mk-brand);box-shadow:in
     <h3 class="block">另外兩項申請</h3>
     <div class="grid2">
       <div class="card"><h3>全年 <span data-k="cap"></span> 上限</h3><p>付滿後，在 HA Go 的「繳費」頁面，或任何一間醫院的繳費處申請。不用交入息或資產文件。</p><p><a href="#ch2">看詳細安排 →</a></p></div>
-      <div class="card"><h3>撒瑪利亞基金、關愛基金</h3><p>先問主診醫生。醫生轉介後，盡快聯絡醫務社工，並在轉介日起計 30 日內交齊文件。</p><p><a href="#ch5">看詳細安排 →</a></p></div>
+      <div class="card"><h3>撒瑪利亞基金、關愛基金</h3><p>由主診醫生轉介，步驟與減免不同。</p><p><a href="#ch5">看基金的申請步驟 →</a></p></div>
     </div>
     <p class="tnote">來源：醫院管理局<a href="https://www.ha.org.hk/visitor/ha_visitor_index.asp?Content_ID=259365&amp;Lang=CHIB5&amp;Dimension=100" target="_blank" rel="noopener">「醫療費用減免（適用於符合資格人士）」</a>（<span data-k="waiverDoc"></span>版本）、<a href="https://www.ha.org.hk/visitor/ha_visitor_index.asp?content_id=212019&amp;Lang=CHIB5" target="_blank" rel="noopener">撒瑪利亞基金「轉介程序和申請手續」</a>。</p>
   </section>
@@ -850,9 +870,10 @@ const calced = () => !!$("#printRes .mk-limit");
 
 const T = { ...D, cap:money(CAP), oalaAge:OALA_AGE, refund:money(FEE.refund), elder:money(ELDER), capYear:CAP_YEAR, capDeadline:`${CAP_YEAR + 1} 年 3 月 31 日`, exDrug:EX.drug, exWeek:EX.week, exDay:EX.day };
 document.querySelectorAll("[data-k]").forEach(e => { if (e.dataset.k in T) e.textContent = T[e.dataset.k]; });
-$("#q_n").innerHTML = Array.from({ length:NMAX }, (_, i) => `<option value="${i + 1}">${nName(i + 1)}</option>`).join("");
-$("#q_b").innerHTML = Object.entries(BEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
-$("#fees").innerHTML = FEES.map(g => `<div class="fee"><h3><i class="mk-ic-${g.ic}" aria-hidden="true"></i>${g.t}</h3><dl>${g.r.map(r => `<div><dt>${r[0]}${r[3] ? `<small>${r[3]}</small>` : ""}</dt><dd>${r[1] ? `<b>${money(r[1])}</b> <small>${r[2]}</small>` : "<b>免費</b>"}</dd></div>`).join("")}</dl></div>`).join("");
+$("#q_n").innerHTML = $("#c_n").innerHTML = Array.from({ length:NMAX }, (_, i) => `<option value="${i + 1}">${nName(i + 1)}</option>`).join("");
+$("#q_b").innerHTML = $("#c_b").innerHTML = Object.entries(BEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+const feeBox = g => `<div class="fee"><h3><i class="mk-ic-${g.ic}" aria-hidden="true"></i>${g.t}</h3><dl>${g.r.map(r => `<div><dt>${r[0]}${r[3] ? `<small>${r[3]}</small>` : ""}</dt><dd>${r[1] ? `<b>${money(r[1])}</b> <small>${r[2]}</small>` : "<b>免費</b>"}</dd></div>`).join("")}</dl></div>`;
+$("#fees").innerHTML = FEES.slice(0, 2).map(feeBox).join(""); $("#fees2").innerHTML = FEES.slice(2).map(feeBox).join("");   // 後兩組較少用，收埋
 (() => { const u = EX.week / 4;
   $("#ex1").innerHTML = `${money(FEE.sopc)} ＋ ${EX.drug} 種 × ${u} 個單位 × ${money(FEE.sopcDrug)} ＝ <b>${money(FEE.sopc + EX.drug * u * FEE.sopcDrug)}</b>`;
   $("#ex2").innerHTML = `${EX.day} 日 × ${money(FEE.bed)} ＝ <b>${money(EX.day * FEE.bed)}</b>`;
@@ -861,9 +882,9 @@ $("#fees").innerHTML = FEES.map(g => `<div class="fee"><h3><i class="mk-ic-${g.i
 function youRender(){
   if (S.b.startsWith("oala") && S.e < 1) S.e = 1;               // 領長生津即係最少有一位 65 歲或以上
   S.e = Math.min(S.e, S.n);
-  $("#q_n").value = S.n; $("#q_b").value = S.b;
-  $("#q_e").innerHTML = Array.from({ length:S.n + 1 }, (_, i) => `<option value="${i}"${S.b.startsWith("oala") && !i ? " disabled" : ""}>${i ? i + " 位" : "沒有"}</option>`).join("");
-  $("#q_e").value = S.e;
+  $("#q_n").value = $("#c_n").value = S.n; $("#q_b").value = $("#c_b").value = S.b;
+  $("#q_e").innerHTML = $("#c_e").innerHTML = Array.from({ length:S.n + 1 }, (_, i) => `<option value="${i}"${S.b.startsWith("oala") && !i ? " disabled" : ""}>${i ? i + " 位" : "沒有"}</option>`).join("");
+  $("#q_e").value = $("#c_e").value = S.e;
   const L = incOf(S.n), A = astOf(S.n, S.e);
   const box = link => `<div class="mk-you-k"><span>按你選擇的情況：<b>${who()}</b></span>${link ? '<a href="#quick">改情況 ↑</a>' : ""}</div><div class="mk-you-v">
     <div><span>全額減免：全家每月入息</span><b>低於 ${money(L[1])}</b></div>
@@ -887,9 +908,12 @@ function youRender(){
   $("#oalaTable").innerHTML = tr("1 人", ["資產文件", "不適用"], S.b === "oala74" && S.n === 1) + tr("2 人", ["收入文件", "收入及資產文件"], S.b === "oala74" && S.n === 2);
   if (calced()) calc();
 }
-$("#q_n").onchange = e => { S.n = +e.target.value; youRender(); };
-$("#q_e").onchange = e => { S.e = +e.target.value; youRender(); };
-$("#q_b").onchange = e => { S.b = e.target.value; youRender(); };
+["q", "c"].forEach(k => {                                      // q_＝頁頂速查，c_＝計算卡，兩邊同步
+  $(`#${k}_n`).onchange = e => { S.n = +e.target.value; youRender(); };
+  $(`#${k}_e`).onchange = e => { S.e = +e.target.value; youRender(); };
+  $(`#${k}_b`).onchange = e => { S.b = e.target.value; youRender(); };
+});
+document.querySelectorAll('a[href="#fam"]').forEach(a => a.addEventListener("click", () => { $("#fam").open = true; }));
 
 /* ===== 計算（結果用標準上限對照條 mkLimit）===== */
 function calc(){
@@ -897,21 +921,24 @@ function calc(){
   if (iv === "" || av === "" || !(inc >= 0) || !(ast >= 0)) { R.innerHTML = `<div class="note warn"><p>請填寫每月入息和資產總值；沒有就填 0，不可填負數。</p></div>`; return; }
   const L = incOf(S.n), A = astOf(S.n, S.e);
   const astOk = A == null || ast <= A, full = inc < L[1], part = inc <= L[2];
-  const bars = mkLimit("每月入息（全額減免）", inc, L[1], money) + mkLimit("每月入息（部分減免）", inc, L[2], money)
+  let fullBar = mkLimit("每月入息（全額減免）", inc, L[1], money);
+  if (!full && part) fullBar = fullBar.replace(/mk-limit (ok|warn|bad)/, "mk-limit info").replace(/(<div class="mk-limit-gap">).*?(<\/div>)/,
+    `$1${inc > L[1] ? "超出 $" + money(inc - L[1]) : "全額減免要低於 $" + money(L[1])}：入息不符合全額，但符合部分減免$2`);   // 中性色：符合部分減免唔算「唔合資格」（$$ 係 replace 入面嘅 $）
+  const bars = fullBar + mkLimit("每月入息（部分減免）", inc, L[2], money)
     + (A == null ? `<p><b>資產：${money(ast)}</b>。醫管局的減免資產表只列到 5 人家庭，6 人或以上的上限請向醫務社工確認。</p>` : mkLimit("資產總值", ast, A, money));
   let cls, pill, txt;
   if (!part || !astOk) {
     cls = "bad"; pill = "超出限額";
     txt = `${!part && !astOk ? "入息和資產都" : !part ? "入息" : "資產"}超出減免上限。仍可向醫務社工說明病情、特別開支等困難，亦可留意<a href="#ch2">全年 ${money(CAP)} 收費上限</a>，該項不審查入息和資產。`;
+    if (!astOk && !S.e) txt = `<b>家中有 65 歲或以上成員嗎？</b>有的話，請先在上面選擇，每位可令資產上限增加 ${money(ELDER)}。` + txt;
   } else {
     const near = (full ? inc >= L[1] * .9 : inc >= L[2] * .9) || (A != null && ast >= A * .9);
     const kind = full ? "全額減免" : "部分減免";
     cls = A == null || near ? "warn" : "ok"; pill = A == null ? "資產上限待確認" : near ? "接近上限" : "初步符合" + kind;
     txt = A == null ? `入息初步符合${kind}的上限，資產要向醫務社工確認。` : `入息和資產初步符合${kind}的上限${near ? "，但其中一項已接近上限" : ""}。下一步可以<a href="#ch6">準備文件申請</a>。`;
     if (!full) txt += "減免多少由醫務社工按審查結果決定。";
-    if (inc === L[1]) txt += `全額減免要求入息「低於」${money(L[1])}，剛好相等並不符合。`;
   }
-  R.innerHTML = `<p><span class="mk-rate big ${cls}">${pill}</span></p><p>${txt}</p>${bars}<p class="tnote">按「${who()}」計算。只作初步參考，以醫務社工審查為準。</p>`;
+  R.innerHTML = `<p class="res-who">按「${who()}」計算：</p><p><span class="mk-rate big ${cls}">${pill}</span></p><p>${txt}</p>${bars}<p class="tnote">只作初步參考，以醫務社工審查為準。</p>`;
 }
 $("#c_go").onclick = calc;
 ["#c_inc", "#c_ast"].forEach(s => { $(s).oninput = () => { if (calced()) calc(); }; $(s).onkeydown = e => { if (e.key === "Enter") calc(); }; });
@@ -922,12 +949,14 @@ function shareUrl(){
   if (calced()) { p.set("i", $("#c_inc").value); p.set("a", $("#c_ast").value); }
   return location.href.split("#")[0] + "#s&" + p.toString();
 }
+let moved = false; ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, () => { moved = true; }, { passive:true }));   // 用家自己捲過就唔再搬
 function readShare(){
   if (!location.hash.startsWith("#s&")) return;
   const p = new URLSearchParams(location.hash.slice(3)), int = (k, lo, hi) => Math.min(hi, Math.max(lo, parseInt(p.get(k), 10) || lo));
   S.n = int("n", 1, NMAX); S.e = int("e", 0, S.n); S.b = Object.hasOwn(BEN, p.get("b") || "") ? p.get("b") : "none";
   youRender();
-  if (p.has("i") && p.has("a")) { $("#c_inc").value = p.get("i"); $("#c_ast").value = p.get("a"); calc(); }
+  if (p.has("i") && p.has("a")) { $("#c_inc").value = p.get("i"); $("#c_ast").value = p.get("a"); calc();
+    if (calced()) { const go = () => $("#printRes").scrollIntoView({ behavior:"instant", block:"start" }); go(); if (document.fonts) document.fonts.ready.then(() => { if (!moved) go(); }); } }
 }
 youRender();
 addEventListener("DOMContentLoaded", readShare);
@@ -940,6 +969,7 @@ function guidePrint(){
 let opened = [];
 addEventListener("beforeprint", () => {
   $("#printCase").innerHTML = `<b>列印情況</b>：家庭人數：${nName(S.n)}・65 歲或以上：${S.e ? S.e + " 位" : "沒有"}・津貼：${S.b === "none" ? "沒有選擇綜援或長生津" : BEN[S.b]}${calced() ? `・已計算：全家每月入息 ${money(+$("#c_inc").value)}、資產總值 ${money(+$("#c_ast").value)}` : "・未計算減免"}`;
+  $("#p_inc").textContent = money(+$("#c_inc").value); $("#p_ast").textContent = money(+$("#c_ast").value);
   document.body.classList.toggle("no-calc", !calced());
   opened = [...document.querySelectorAll(".faq details:not([open])")]; opened.forEach(d => d.open = true);
 });
